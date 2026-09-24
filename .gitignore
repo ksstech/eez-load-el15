@@ -1,0 +1,11 @@
+# Built EEZ Studio extension zip — published as a GitHub Release asset, not
+# committed.  Rebuild with: python3 build-extension-zip.py
+alien-el15-*.zip
+
+__pycache__/
+*.py[cod]
+*.csv
+.DS_Store
+
+# *SAV/*RCL states written by the bridge at run time
+el15-states.json

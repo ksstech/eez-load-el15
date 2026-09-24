@@ -1,0 +1,4 @@
+# Bluetooth LE.  On Raspberry Pi OS / Debian use the distro package instead:
+#   sudo apt install python3-bleak      (bookworm: 0.20.2)
+# The driver uses only API present in bleak 0.20 through 3.x.
+bleak>=0.20
