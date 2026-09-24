@@ -219,8 +219,41 @@ class AlienEl15:
             return sorted(out, key=lambda t: t[2], reverse=True)
         return asyncio.run(go())
 
+    def _drop_stale_links(self):
+        """Linux/BlueZ only: disconnect EL15 links this process does not own.
+
+        Seen on the RPi (2026-09-24): an attempt that gave up while BlueZ was
+        still connecting left the controller linked to the EL15 with no owner.
+        A connected BLE peripheral stops advertising, so every later scan
+        reported 'not found' until the link was dropped by hand.  This runs
+        only while we hold no client, so it can never cut our own link."""
+        if not sys.platform.startswith('linux') or self._client is not None:
+            return
+        import subprocess
+        try:
+            out = subprocess.run(['bluetoothctl', 'devices', 'Connected'], capture_output=True,
+                                 text=True, timeout=5).stdout
+        except (OSError, subprocess.SubprocessError):
+            return
+        for line in out.splitlines():
+            parts = line.split(maxsplit=2)             # "Device AA:BB:.. NAME"
+            if len(parts) < 2 or parts[0] != 'Device':
+                continue
+            addr, name = parts[1], parts[2] if len(parts) > 2 else ''
+            ours = (addr.upper() in {a.upper() for a in (self.address_arg, self.address or '')}
+                    or (self.address_arg == 'auto' and name.upper().startswith(self.name_prefix.upper())))
+            if ours:
+                print(f'[Driver] Dropping stale BLE link to {addr} ({name}) - not owned by this process',
+                      flush=True)
+                try:
+                    subprocess.run(['bluetoothctl', 'disconnect', addr], capture_output=True, timeout=10)
+                except (OSError, subprocess.SubprocessError):
+                    pass
+                time.sleep(1.0)                        # let the EL15 resume advertising
+
     def connect(self) -> 'AlienEl15':
         with self._lock:
+            self._drop_stale_links()
             self._run(self._connect(), self.scan_timeout + 30)
             try:
                 t = self._identify()

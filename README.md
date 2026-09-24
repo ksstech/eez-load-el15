@@ -145,10 +145,24 @@ input. The link ran from Windows 11 ARM64 with bleak 3.0.2.
 - **Connection time:** about 16 s on Windows, including service discovery.
   A reconnect by known address skips the 10 s scan.
 
+**Deployed on the RPi** (vh-rp5, bleak 0.20.2 on BlueZ 5.66), 2026-09-24:
+- The bridge runs as `alien-el15-bridge`, port 5027, pinned to the EL15's
+  address.
+- Over the LAN from the workstation, `*IDN?`, measurements, mode, load
+  on/off and status all work, and all 13 EEZ shortcuts pass (the CSV log is
+  written on the RPi). The health monitor passes.
+- Two Linux-specific problems were found and fixed there:
+  - **Orphaned BLE link.** A link left open with no owner stops the EL15
+    advertising, so the bridge could never find it again. The driver now
+    drops such a link before connecting.
+  - **Unclean stop.** `systemctl stop` (SIGTERM) used to end the process
+    without closing the link. SIGTERM now runs the normal shutdown.
+
+  Both fixes are verified by reproducing the fault.
+
 **Not yet tested:** anything with current flowing, because no source was
 connected. That covers CC/CV/CR/CP regulation readings, a CAP discharge to
-cut-off, a DCR measurement, protection trips and `INP:PROT:CLE`, and the
-Linux/RPi BLE path.
+cut-off, a DCR measurement, protection trips and `INP:PROT:CLE`.
 
 Also verified before hardware was available, and still in force:
 - The frame builder reproduces DM40GUI's verbatim frames.

@@ -91,7 +91,8 @@ def run_check(host: str, port: int, timeout: float) -> bool:
             _log(False, f'FAIL stage=reading reason=EL15 not answering ({";".join(r)})')
             return False
         mode = {0x100: 'CV', 0x200: 'CR', 0x400: 'CC', 0x800: 'CP'}
-        m = next((n for b, n in mode.items() if oper & b), 'TEST' if oper & 0x4000 else '?')
+        m = next((n for b, n in mode.items() if oper & b),
+                 'test program' if oper & 0x4000 else 'menu screen')
         _log(True, f'PASS stage=reading {v:.3f} V  {i:.4f} A  {m}  input {"ON" if oper & 0x1000 else "OFF"}')
         stage = 'errors'
         after = int(_query(sock, 'SYST:ERR:COUN?', timeout))

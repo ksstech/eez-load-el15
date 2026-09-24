@@ -213,7 +213,9 @@ class El15Bridge:
     def _oper(self) -> int:
         d = self._reading()
         bits = _MODE_BITS.get(d['mode'], 0) | (OPER_ON if d['on'] else 0)
-        return bits | (OPER_PROG if d['meas'] != 1 else 0)
+        # PROG = a battery test or a panel test program (meas 2-5); meas 0 is
+        # just the unit sitting in a menu screen [HW], not a program.
+        return bits | (OPER_PROG if d['meas'] >= 2 else 0)
 
     # ── Actions ──────────────────────────────────────────────────────────────────
 
@@ -473,7 +475,9 @@ def main():
     print(f'[Bridge] ALIENTEK EL15 SCPI bridge  v{__version__}')
     print(f'[Bridge] BLE address  : {args.address}' + (f' (name {args.name}*)' if args.address == 'auto' else ''))
     print(f'[Bridge] TCP address  : {args.host}:{args.tcp_port}\n', flush=True)
-    bridge.connect()             # not fatal: the watchdog keeps retrying
+    # Connect in the background: a BLE scan + connect can take 10-20 s, and the
+    # SCPI port must answer (*IDN?, status, NaN readings) from the first second.
+    # The watchdog's first reconnect attempt fires after one poll interval.
     bridge.start_watchdog()
     serve_tcp(bridge, args.host, args.tcp_port)
 

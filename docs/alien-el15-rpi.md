@@ -15,10 +15,11 @@ Port map on this RPi: **5025** EA PS2000B, **5026** DP100, **5027** EL15.
 | `/etc/bluetooth/main.conf` | `AutoEnable=true` |
 | D-Bus policy | `context="default"` allows `org.bluez`, so no extra group is needed |
 | bleak | not installed; apt candidate `python3-bleak 0.20.2-1` |
-| `rfkill` tool | not installed |
+| `rfkill` tool | installed (`/usr/sbin/rfkill`), but not on a normal user's `PATH`, so run it with `sudo` |
 
 `alien-el15-install.sh` fixes all of this:
-- it installs `python3-bleak` and `rfkill`;
+- it installs `python3-bleak` (0.20.2, with `python3-dbus-fast`) and makes
+  sure `rfkill` is present;
 - it runs `rfkill unblock bluetooth`, and systemd-rfkill keeps the unblocked
   state across reboots;
 - it powers the controller on.
@@ -66,5 +67,6 @@ is down:
 |---|---|
 | `no BLE advertiser named 'EL15*'` | Bluetooth is off on the EL15, the unit is out of range, or it was renamed: pass `--name` or `--address`. `bluetoothctl show` must say `Powered: yes`. |
 | `org.bluez.Error.NotReady` | Controller blocked: `sudo rfkill unblock bluetooth && bluetoothctl power on` |
+| `Device with address … was not found`, yet `bluetoothctl info <addr>` says `Connected: yes` | An **orphaned link**: the RPi holds a BLE link nobody owns, so the EL15 stops advertising. The driver drops it automatically before each connect attempt (log: `Dropping stale BLE link`). By hand: `bluetoothctl disconnect <addr>`. Seen on 2026-09-24 after a service restart that didn't close the link, which is now fixed: SIGTERM runs the normal shutdown. |
 | Connects, then `-240` timeouts | Weak signal, or the phone app is connected. The EL15 accepts one BLE central at a time **[INFERENCE: typical BLE peripheral behaviour; unverified]**. |
 | EL15 shows "insufficient supply" | Its USB-C supply is too weak; the load then refuses to switch on (manual FAQ) |
