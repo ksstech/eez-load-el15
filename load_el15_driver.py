@@ -166,7 +166,7 @@ class AlienEl15:
 
     bleak is asyncio-based; this class runs its own event loop on a private
     thread and exposes a plain blocking, thread-safe API (same shape as the
-    eez-ea-ps2k and eez-alien-dp100 drivers).  After a lost link
+    eez-psu-ps2k and eez-psu-dp100 drivers).  After a lost link
     is_connected turns False and connect() can be called again.
     """
 
@@ -467,7 +467,7 @@ class AlienEl15:
     def clear_alarm(self):
         self.control(clear=True)
 
-    # ── CSV logging (same model as eez-ea-ps2k / eez-alien-dp100) ───────────────
+    # ── CSV logging (same model as eez-psu-ps2k / eez-psu-dp100) ───────────────
 
     _log_thread = None
     _log_fd = None

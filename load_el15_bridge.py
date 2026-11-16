@@ -37,7 +37,7 @@ sources: docs/scpi-reference.md.  Summary (long form; short = capitals):
   SYSTem:ERRor[:NEXT]? :COUNt? :ALL?  SYSTem:VERSion?  MEMory:NSTates?  STATus:...
   LOG:STARt "<path>"[,<interval s>[,<duration s>]]  LOG:STOP  LOG:STATe?
 
-Status registers (same layout as eez-alien-dp100):
+Status registers (same layout as eez-psu-dp100):
   QUEStionable  bit0 OV  bit1 OC  bit3 OP  bit4 OT  bit9 UV  bit10 reverse
                 bit11 leakage  bit12 BLE link down / data stale
   OPERation     bit8 CV  bit9 CR  bit10 CC  bit11 CP  bit12 input ON  bit14 test program

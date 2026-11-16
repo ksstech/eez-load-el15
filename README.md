@@ -13,8 +13,8 @@ remote-control link is
 **Bluetooth LE**, which firmware V1.6 added and ALIENTEK's atk-xtool phone
 app uses. So this bridge talks BLE, not USB. Otherwise it is the same
 three-layer design as
-[eez-ea-ps2k](https://github.com/ksstech/eez-ea-ps2k) and its sibling
-[eez-alien-dp100](https://github.com/ksstech/eez-alien-dp100), and it speaks
+[eez-psu-ps2k](https://github.com/ksstech/eez-psu-ps2k) and its sibling
+[eez-psu-dp100](https://github.com/ksstech/eez-psu-dp100), and it speaks
 the same SCPI conventions as the DP100 bridge.
 
 ---
@@ -49,7 +49,7 @@ bridge scans for. You can change the name, up to 9 characters, with
 |---|---|
 | `load_el15_driver.py` | `AlienEl15` driver. `--scan` lists BLE advertisers; with no argument it runs a read-only smoke test. |
 | `load_el15_bridge.py` | SCPI bridge. `--write-sdl` regenerates the EEZ command catalogue. |
-| `scpi_core.py` | Shared SCPI engine and TCP server. **Identical copy** in eez-alien-dp100. |
+| `scpi_core.py` | Shared SCPI engine and TCP server. **Identical copy** in eez-psu-dp100. |
 | `load-el15-monitor.py` | Health check: TCP → `*IDN?` → BLE link → reading → error queue |
 | `load-el15-install.sh` | RPi installer: `python3-bleak`, rfkill unblock, files, systemd service and timer |
 | `load-el15-bridge.sh` / `.bat` | Manual launchers |
@@ -177,7 +177,7 @@ flasher, and a SCPI server styled on the Rigol DL3000, all over BLE. This repo
 differs in three ways:
 - it follows the Keysight EL30000 / SCPI-1999 model, with an error queue and
   the IEEE 488.2 status registers;
-- it shares one SCPI engine and status layout with eez-alien-dp100;
+- it shares one SCPI engine and status layout with eez-psu-dp100;
 - it ships an EEZ Studio extension.
 
 ## Development
@@ -186,7 +186,7 @@ Run the tests (WORKSTATION / PowerShell):
 ```powershell
 python -m unittest discover -s "C:\path\to\eez-load-el15\tests"
 ```
-Versioning and releases work exactly as in eez-alien-dp100:
+Versioning and releases work exactly as in eez-psu-dp100:
 - bridge `__version__` → tag `bridge-vX.Y.Z`;
 - `eezstudio/package.json` → tag `vX.Y.Z`;
 - `--write-sdl` whenever the commands change.

@@ -16,7 +16,7 @@
 #  6. Smoke test: *IDN? over TCP
 #
 #  The EL15 has no USB data link (its USB-C port is power input), so there is
-#  no udev rule here - unlike eez-alien-dp100 / eez-ea-ps2k.
+#  no udev rule here - unlike eez-psu-dp100 / eez-psu-ps2k.
 # ─────────────────────────────────────────────────────────────────────────────
 set -e
 
