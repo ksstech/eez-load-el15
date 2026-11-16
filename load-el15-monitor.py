@@ -29,7 +29,7 @@ import socket
 import sys
 import time
 
-TAG = 'load-el15-monitor'
+TAG = 'ate-load-el15-monitor'
 QUES_LINK = 0x1000
 
 try:

@@ -1,8 +1,8 @@
 # /etc/systemd/system/ate-load-el15-monitor.service
 #
 # ALIENTEK EL15 bridge health check — oneshot, triggered by ate-load-el15-monitor.timer
-# Results go to syslog under tag 'load-el15-monitor':
-#   journalctl -t load-el15-monitor -n 50 --no-pager
+# Results go to syslog under tag 'ate-load-el15-monitor':
+#   journalctl -t ate-load-el15-monitor -n 50 --no-pager
 
 [Unit]
 Description=ALIENTEK EL15 Bridge Health Check

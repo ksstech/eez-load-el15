@@ -48,7 +48,7 @@ Port map on this RPi: **5025** EA PS2000B, **5026** DP100, **5027** EL15.
 ```bash
 sudo systemctl status load-el15-bridge
 sudo journalctl -u load-el15-bridge -f
-journalctl -t load-el15-monitor -n 20 --no-pager
+journalctl -t ate-load-el15-monitor -n 20 --no-pager
 ```
 
 ## Behaviour when the link drops

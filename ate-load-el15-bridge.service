@@ -29,6 +29,7 @@ WorkingDirectory=/opt/ate-load-el15
 ExecStart=/usr/bin/python3 /opt/ate-load-el15/load_el15_bridge.py --address auto --host 0.0.0.0 --tcp-port 5027
 Restart=on-failure
 RestartSec=5s
+SyslogIdentifier=ate-load-el15-bridge
 StandardOutput=journal
 StandardError=journal
 TimeoutStopSec=15

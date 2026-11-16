@@ -53,7 +53,7 @@ bridge scans for. You can change the name, up to 9 characters, with
 | `load-el15-monitor.py` | Health check: TCP → `*IDN?` → BLE link → reading → error queue |
 | `load-el15-install.sh` | RPi installer: `python3-bleak`, rfkill unblock, files, systemd service and timer |
 | `load-el15-bridge.sh` / `.bat` | Manual launchers |
-| `ate-load-el15-bridge.service`, `load-el15-monitor.{service,timer}` | systemd units |
+| `ate-load-el15-bridge.service`, `ate-load-el15-monitor.{service,timer}` | systemd units |
 | `eezstudio/` | EEZ Studio extension |
 | `tests/` | Frame-layer tests (verbatim DM40GUI vectors, fragmentation, decode) and bridge tests against a simulated EL15 |
 | `docs/protocol.md` | The BLE protocol, with per-fact sources |
