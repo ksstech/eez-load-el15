@@ -1,6 +1,6 @@
 # ALIENTEK EL15 remote-control protocol (Bluetooth LE)
 
-The protocol as implemented by `alien_el15_driver.py`. ALIENTEK publishes no
+The protocol as implemented by `load_el15_driver.py`. ALIENTEK publishes no
 protocol document, so everything here comes from the sources below. Each
 fact names its source.
 

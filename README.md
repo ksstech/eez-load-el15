@@ -1,4 +1,4 @@
-# eez-alien-el15
+# eez-load-el15
 
 Bluetooth LE driver, standard-SCPI LAN bridge and EEZ Studio extension for
 the **ALIENTEK EL15** DC electronic load: 0.1–60 V, 0–12 A, 150 W, with CC /
@@ -25,11 +25,11 @@ the same SCPI conventions as the DP100 bridge.
 EL15  Bluetooth LE (GATT FFF0: notify FFF1, write FFF3)   -- USB-C is power only
      │   frames AF/DF, device id 0x0307, 8-bit sum checksum, float32 values
      ▼
-alien_el15_driver.py  ── AlienEl15: BLE via bleak on a private asyncio loop,
+load_el15_driver.py  ── AlienEl15: BLE via bleak on a private asyncio loop,
      │                   blocking thread-safe API, frame reassembly, decode,
      │                   reconnect by last address, CSV logging
      ▼
-alien_el15_bridge.py  ── El15Bridge: SCPI table on scpi_core.py, per-mode
+load_el15_bridge.py  ── El15Bridge: SCPI table on scpi_core.py, per-mode
      │                   setpoint cache, *SAV/*RCL store, 1 Hz watchdog poll
      ▼  TCP 5027, newline-terminated SCPI
      ├── EEZ Studio  ── eezstudio/: Configure, Live, Input, Battery, Logger ...
@@ -47,18 +47,18 @@ bridge scans for. You can change the name, up to 9 characters, with
 
 | Path | Purpose |
 |---|---|
-| `alien_el15_driver.py` | `AlienEl15` driver. `--scan` lists BLE advertisers; with no argument it runs a read-only smoke test. |
-| `alien_el15_bridge.py` | SCPI bridge. `--write-sdl` regenerates the EEZ command catalogue. |
+| `load_el15_driver.py` | `AlienEl15` driver. `--scan` lists BLE advertisers; with no argument it runs a read-only smoke test. |
+| `load_el15_bridge.py` | SCPI bridge. `--write-sdl` regenerates the EEZ command catalogue. |
 | `scpi_core.py` | Shared SCPI engine and TCP server. **Identical copy** in eez-alien-dp100. |
-| `alien-el15-monitor.py` | Health check: TCP → `*IDN?` → BLE link → reading → error queue |
-| `alien-el15-install.sh` | RPi installer: `python3-bleak`, rfkill unblock, files, systemd service and timer |
-| `alien-el15-bridge.sh` / `.bat` | Manual launchers |
-| `alien-el15-bridge.service`, `alien-el15-monitor.{service,timer}` | systemd units |
+| `load-el15-monitor.py` | Health check: TCP → `*IDN?` → BLE link → reading → error queue |
+| `load-el15-install.sh` | RPi installer: `python3-bleak`, rfkill unblock, files, systemd service and timer |
+| `load-el15-bridge.sh` / `.bat` | Manual launchers |
+| `load-el15-bridge.service`, `load-el15-monitor.{service,timer}` | systemd units |
 | `eezstudio/` | EEZ Studio extension |
 | `tests/` | Frame-layer tests (verbatim DM40GUI vectors, fragmentation, decode) and bridge tests against a simulated EL15 |
 | `docs/protocol.md` | The BLE protocol, with per-fact sources |
 | `docs/scpi-reference.md` | Commands, their reasoning, and what is front-panel only |
-| `docs/alien-el15-rpi.md`, `docs/alien-el15-windows.md` | Deployment |
+| `docs/load-el15-rpi.md`, `docs/load-el15-windows.md` | Deployment |
 | `docs/EL15 DC Electronic Load User Manual V1.3.pdf` | ALIENTEK's manual |
 
 No udev rule is needed, because there is no USB device to name.
@@ -68,16 +68,16 @@ No udev rule is needed, because there is no USB device to name.
 **Windows workstation**, with the EL15 within Bluetooth range (WORKSTATION / PowerShell):
 ```powershell
 pip install bleak
-python "C:\path\to\eez-alien-el15\alien_el15_driver.py" --scan
-python "C:\path\to\eez-alien-el15\alien_el15_bridge.py" --host 127.0.0.1
+python "C:\path\to\eez-load-el15\load_el15_driver.py" --scan
+python "C:\path\to\eez-load-el15\load_el15_bridge.py" --host 127.0.0.1
 ```
 
 **Raspberry Pi** (HOST / bash, from a checkout of this repo; the address is optional):
 ```bash
-bash alien-el15-install.sh AA:BB:CC:DD:EE:FF
+bash load-el15-install.sh AA:BB:CC:DD:EE:FF
 ```
 
-**EEZ Studio**: install `alien-el15-X.Y.Z.zip`, then *Add instrument →
+**EEZ Studio**: install `load-el15-X.Y.Z.zip`, then *Add instrument →
 ALIENTEK EL15 → Ethernet → host, port 5027*.
 
 ## Command set
@@ -146,7 +146,7 @@ input. The link ran from Windows 11 ARM64 with bleak 3.0.2.
   A reconnect by known address skips the 10 s scan.
 
 **Deployed on the RPi** (vh-rp5, bleak 0.20.2 on BlueZ 5.66), 2026-09-24:
-- The bridge runs as `alien-el15-bridge`, port 5027, pinned to the EL15's
+- The bridge runs as `load-el15-bridge`, port 5027, pinned to the EL15's
   address.
 - Over the LAN from the workstation, `*IDN?`, measurements, mode, load
   on/off and status all work, and all 13 EEZ shortcuts pass (the CSV log is
@@ -184,7 +184,7 @@ differs in three ways:
 
 Run the tests (WORKSTATION / PowerShell):
 ```powershell
-python -m unittest discover -s "C:\path\to\eez-alien-el15\tests"
+python -m unittest discover -s "C:\path\to\eez-load-el15\tests"
 ```
 Versioning and releases work exactly as in eez-alien-dp100:
 - bridge `__version__` → tag `bridge-vX.Y.Z`;

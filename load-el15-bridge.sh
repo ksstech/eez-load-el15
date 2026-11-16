@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────────────────────
-#  alien-el15-bridge.sh  —  Manual/debug launcher for alien_el15_bridge.py
-#  For production use the systemd service:  sudo systemctl start alien-el15-bridge
+#  load-el15-bridge.sh  —  Manual/debug launcher for load_el15_bridge.py
+#  For production use the systemd service:  sudo systemctl start load-el15-bridge
 # ─────────────────────────────────────────────────────────────────────────────
-ADDRESS="auto"                 # or the EL15's BLE address: python3 alien_el15_driver.py --scan
+ADDRESS="auto"                 # or the EL15's BLE address: python3 load_el15_driver.py --scan
 TCP_PORT="5027"
 BIND_HOST="0.0.0.0"            # 127.0.0.1 = this host only
 
@@ -14,4 +14,4 @@ if ! bluetoothctl show 2>/dev/null | grep -q "Powered: yes"; then
     echo "      sudo rfkill unblock bluetooth && bluetoothctl power on"
 fi
 
-exec python3 "$SCRIPT_DIR/alien_el15_bridge.py" --address "$ADDRESS" --host "$BIND_HOST" --tcp-port "$TCP_PORT"
+exec python3 "$SCRIPT_DIR/load_el15_bridge.py" --address "$ADDRESS" --host "$BIND_HOST" --tcp-port "$TCP_PORT"

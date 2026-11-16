@@ -1,5 +1,5 @@
 """
-alien_el15_bridge.py  -  SCPI-over-TCP bridge for the ALIENTEK EL15 electronic load
+load_el15_bridge.py  -  SCPI-over-TCP bridge for the ALIENTEK EL15 electronic load
 
 The EL15's only control link is Bluetooth LE (its USB-C port is power input),
 so this bridge runs on a host with a BLE adapter - the RPi's built-in one, or
@@ -8,9 +8,9 @@ the workstation's - and exposes a standard raw-socket SCPI server.
 Deployment modes
 ────────────────
   Workstation (Windows), EL15 in Bluetooth range of this PC:
-      python alien_el15_bridge.py --host 127.0.0.1
+      python load_el15_bridge.py --host 127.0.0.1
   LAN server (RPi):
-      python3 alien_el15_bridge.py --address AA:BB:CC:DD:EE:FF --host 0.0.0.0 --tcp-port 5027
+      python3 load_el15_bridge.py --address AA:BB:CC:DD:EE:FF --host 0.0.0.0 --tcp-port 5027
 
 Command set
 ───────────
@@ -53,8 +53,8 @@ import threading
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import alien_el15_driver as drv
-from alien_el15_driver import AlienEl15, El15Error
+import load_el15_driver as drv
+from load_el15_driver import AlienEl15, El15Error
 from scpi_core import ScpiEngine, ScpiError, num, boolean, choice, string, nparams, serve_tcp
 
 _RECONNECT_COOLDOWN = 10.0    # s - a BLE scan takes up to 10 s by itself

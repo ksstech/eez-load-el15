@@ -17,7 +17,7 @@ from pathlib import Path
 
 # The only thing that differs between repos in this instrument family --
 # copy this script verbatim into a sibling repo and edit only this line.
-ZIP_NAME_PREFIX = "alien-el15"
+ZIP_NAME_PREFIX = "eez-load-el15"
 
 REPO_ROOT = Path(__file__).resolve().parent
 

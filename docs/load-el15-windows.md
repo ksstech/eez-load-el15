@@ -16,8 +16,8 @@ connects to `127.0.0.1:5027`.
 
 (WORKSTATION / PowerShell)
 ```powershell
-python "C:\path\to\eez-alien-el15\alien_el15_driver.py" --scan
-python "C:\path\to\eez-alien-el15\alien_el15_driver.py"
+python "C:\path\to\eez-load-el15\load_el15_driver.py" --scan
+python "C:\path\to\eez-load-el15\load_el15_driver.py"
 ```
 `--scan` marks devices advertising the `FFF0` service. The second command is
 a read-only smoke test: identity, versions, name, one real-time reading and
@@ -25,16 +25,16 @@ the CAP current.
 
 ## Run the bridge
 
-Double-click `alien-el15-bridge.bat`, or (WORKSTATION / PowerShell):
+Double-click `load-el15-bridge.bat`, or (WORKSTATION / PowerShell):
 ```powershell
-python "C:\path\to\eez-alien-el15\alien_el15_bridge.py" --host 127.0.0.1
+python "C:\path\to\eez-load-el15\load_el15_bridge.py" --host 127.0.0.1
 ```
 Add `--address AA:BB:CC:DD:EE:FF` to pin one unit. `*SAV` states are written
 to `el15-states.json` next to the script (`--state-file` to move it).
 
 ## EEZ Studio
 
-Install `alien-el15-X.Y.Z.zip`, then add instrument → **ALIENTEK EL15** →
+Install `load-el15-X.Y.Z.zip`, then add instrument → **ALIENTEK EL15** →
 Ethernet → `127.0.0.1`, port `5027`.
 
 | Shortcut | Toolbar | What it does |

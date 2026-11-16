@@ -12,7 +12,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-import alien_el15_driver as d
+import load_el15_driver as d
 
 
 def reply(func: int, payload: bytes, dev: int = d.EL15_DEV) -> bytes:

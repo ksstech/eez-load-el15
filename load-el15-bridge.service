@@ -1,19 +1,19 @@
-# /etc/systemd/system/alien-el15-bridge.service
+# /etc/systemd/system/load-el15-bridge.service
 #
 # ALIENTEK EL15 SCPI bridge (Bluetooth LE) — systemd service unit
 #
-# Installation (alien-el15-install.sh does this, and fills in --address):
-#   sudo cp alien-el15-bridge.service /etc/systemd/system/
+# Installation (load-el15-install.sh does this, and fills in --address):
+#   sudo cp load-el15-bridge.service /etc/systemd/system/
 #   sudo systemctl daemon-reload
-#   sudo systemctl enable --now alien-el15-bridge
+#   sudo systemctl enable --now load-el15-bridge
 #
 # --address auto scans for a Bluetooth name starting "EL15"; a fixed
-# address (python3 alien_el15_driver.py --scan) connects faster and cannot
+# address (python3 load_el15_driver.py --scan) connects faster and cannot
 # pick up a second EL15 by mistake.
 #
 # Management:
-#   sudo systemctl status  alien-el15-bridge
-#   sudo journalctl -u alien-el15-bridge -f
+#   sudo systemctl status  load-el15-bridge
+#   sudo journalctl -u load-el15-bridge -f
 
 [Unit]
 Description=ALIENTEK EL15 SCPI Bridge (Bluetooth LE)
@@ -25,8 +25,8 @@ StartLimitBurst=5
 [Service]
 Type=simple
 User=vh
-WorkingDirectory=/opt/alien-el15
-ExecStart=/usr/bin/python3 /opt/alien-el15/alien_el15_bridge.py --address auto --host 0.0.0.0 --tcp-port 5027
+WorkingDirectory=/opt/load-el15
+ExecStart=/usr/bin/python3 /opt/load-el15/load_el15_bridge.py --address auto --host 0.0.0.0 --tcp-port 5027
 Restart=on-failure
 RestartSec=5s
 StandardOutput=journal

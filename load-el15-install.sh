@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────────────────────
-#  alien-el15-install.sh  —  Install / update the ALIENTEK EL15 SCPI bridge
+#  load-el15-install.sh  —  Install / update the ALIENTEK EL15 SCPI bridge
 #
 #  Raspberry Pi OS (bookworm) or Ubuntu with a Bluetooth adapter.  Run as the
 #  user the service should run as, from a checkout of this repo:
-#      bash alien-el15-install.sh [EL15-BLE-address]
+#      bash load-el15-install.sh [EL15-BLE-address]
 #  Without an address the bridge scans for a name starting "EL15".  Safe to
 #  re-run: it restarts the service so updated files are loaded.
 #
 #  1. python3 + python3-bleak + rfkill (apt; bleak talks to BlueZ over D-Bus)
 #  2. Bluetooth controller unblocked (rfkill) and powered on
-#  3. Files to /opt/alien-el15/
+#  3. Files to /opt/load-el15/
 #  4. systemd bridge service (enable + restart)
 #  5. systemd health-check timer
 #  6. Smoke test: *IDN? over TCP
@@ -20,8 +20,8 @@
 # ─────────────────────────────────────────────────────────────────────────────
 set -e
 
-INSTALL_DIR="/opt/alien-el15"
-SERVICE="alien-el15-bridge"
+INSTALL_DIR="/opt/load-el15"
+SERVICE="load-el15-bridge"
 TCP_PORT="5027"
 ADDRESS="${1:-auto}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -48,25 +48,25 @@ bluetoothctl show | grep -E "Controller|Powered" | sed 's/^/  /'
 
 echo "[3/6] Files -> $INSTALL_DIR..."
 sudo mkdir -p "$INSTALL_DIR"
-sudo cp "$SCRIPT_DIR/alien_el15_driver.py" "$SCRIPT_DIR/alien_el15_bridge.py" \
-        "$SCRIPT_DIR/scpi_core.py" "$SCRIPT_DIR/alien-el15-monitor.py" \
-        "$SCRIPT_DIR/alien-el15-bridge.sh" "$INSTALL_DIR/"
-sudo chmod +x "$INSTALL_DIR/alien-el15-bridge.sh"
+sudo cp "$SCRIPT_DIR/load_el15_driver.py" "$SCRIPT_DIR/load_el15_bridge.py" \
+        "$SCRIPT_DIR/scpi_core.py" "$SCRIPT_DIR/load-el15-monitor.py" \
+        "$SCRIPT_DIR/load-el15-bridge.sh" "$INSTALL_DIR/"
+sudo chmod +x "$INSTALL_DIR/load-el15-bridge.sh"
 sudo chown -R "$USER:$USER" "$INSTALL_DIR"
 
 echo "[4/6] Bridge service (address: $ADDRESS)..."
 sed -e "s/^User=.*/User=$USER/" -e "s/--address [^ ]*/--address $ADDRESS/" \
-    "$SCRIPT_DIR/alien-el15-bridge.service" | sudo tee /etc/systemd/system/$SERVICE.service >/dev/null
+    "$SCRIPT_DIR/load-el15-bridge.service" | sudo tee /etc/systemd/system/$SERVICE.service >/dev/null
 sudo systemctl daemon-reload
 sudo systemctl enable "$SERVICE" >/dev/null
 sudo systemctl restart "$SERVICE"
 
 echo "[5/6] Health-check timer..."
-sed "s/^User=.*/User=$USER/" "$SCRIPT_DIR/alien-el15-monitor.service" \
-    | sudo tee /etc/systemd/system/alien-el15-monitor.service >/dev/null
-sudo cp "$SCRIPT_DIR/alien-el15-monitor.timer" /etc/systemd/system/
+sed "s/^User=.*/User=$USER/" "$SCRIPT_DIR/load-el15-monitor.service" \
+    | sudo tee /etc/systemd/system/load-el15-monitor.service >/dev/null
+sudo cp "$SCRIPT_DIR/load-el15-monitor.timer" /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now alien-el15-monitor.timer >/dev/null
+sudo systemctl enable --now load-el15-monitor.timer >/dev/null
 
 echo "[6/6] Smoke test..."
 sleep 3
@@ -84,5 +84,5 @@ echo ""
 echo "  Service : $(systemctl is-active $SERVICE)"
 echo "  EEZ Studio -> Add instrument -> Ethernet  $(hostname -I | awk '{print $1}')  port $TCP_PORT"
 echo "  Logs    : sudo journalctl -u $SERVICE -f"
-echo "  Find the EL15's address: python3 $INSTALL_DIR/alien_el15_driver.py --scan"
+echo "  Find the EL15's address: python3 $INSTALL_DIR/load_el15_driver.py --scan"
 echo ""

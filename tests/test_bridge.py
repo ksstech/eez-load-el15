@@ -1,4 +1,4 @@
-"""Offline tests for alien_el15_bridge.py against a simulated EL15.
+"""Offline tests for load_el15_bridge.py against a simulated EL15.
 stdlib only:  python -m unittest discover -s tests
 """
 
@@ -9,8 +9,8 @@ import time
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-import alien_el15_bridge as br
-from alien_el15_driver import El15Error, RANGES
+import load_el15_bridge as br
+from load_el15_driver import El15Error, RANGES
 
 
 class FakeEl15:

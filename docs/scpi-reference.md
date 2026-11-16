@@ -1,8 +1,8 @@
 # EL15 bridge — SCPI command reference
 
-Every command `alien_el15_bridge.py` implements, what it maps to on the
+Every command `load_el15_bridge.py` implements, what it maps to on the
 EL15, and why. The command catalogue EEZ Studio shows
-(`eezstudio/alien_el15.sdl`) is generated from the same table.
+(`eezstudio/load_el15.sdl`) is generated from the same table.
 
 Transport, number formats, booleans, error handling and the NaN rule are the
 same as in the DP100 bridge; see eez-alien-dp100 `docs/scpi-reference.md`,

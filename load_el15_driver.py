@@ -1,5 +1,5 @@
 """
-alien_el15_driver.py  -  Driver for the ALIENTEK EL15 DC electronic load (Bluetooth LE)
+load_el15_driver.py  -  Driver for the ALIENTEK EL15 DC electronic load (Bluetooth LE)
 
   0.1-60 V / 0-12 A / 150 W; CC, CV, CR, CP, battery capacity (CAP) and
   DC internal resistance (DCR) remotely; DT/AUTO/LIST/SCAN front panel only.
@@ -539,8 +539,8 @@ class AlienEl15:
 
 
 if __name__ == '__main__':
-    # python alien_el15_driver.py --scan        list BLE advertisers
-    # python alien_el15_driver.py [address]     read-only smoke test
+    # python load_el15_driver.py --scan        list BLE advertisers
+    # python load_el15_driver.py [address]     read-only smoke test
     if len(sys.argv) > 1 and sys.argv[1] == '--scan':
         for addr, name, rssi, has in AlienEl15.scan():
             print(f'{addr}  {rssi:4d} dBm  {"FFF0 " if has else "     "} {name}')

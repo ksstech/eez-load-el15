@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-alien-el15-monitor.py  —  Health check for the ALIENTEK EL15 bridge stack
+load-el15-monitor.py  —  Health check for the ALIENTEK EL15 bridge stack
 
 Tests the stack end to end and logs pass/fail per stage (syslog on Linux,
 console everywhere).  Stops at the first failure.
@@ -18,9 +18,9 @@ correctly returns nothing while the BLE link is down, which would shift the
 reply fields.
 
 Usage:
-  python3 alien-el15-monitor.py                       # bridge on this host, port 5027
-  python3 alien-el15-monitor.py --host 192.168.1.6    # remote bridge
-  python3 alien-el15-monitor.py --quiet               # syslog only (systemd timer)
+  python3 load-el15-monitor.py                       # bridge on this host, port 5027
+  python3 load-el15-monitor.py --host 192.168.1.6    # remote bridge
+  python3 load-el15-monitor.py --quiet               # syslog only (systemd timer)
 Exit code 0 = all stages passed, 1 = a stage failed.
 """
 
@@ -29,7 +29,7 @@ import socket
 import sys
 import time
 
-TAG = 'alien-el15-monitor'
+TAG = 'load-el15-monitor'
 QUES_LINK = 0x1000
 
 try:

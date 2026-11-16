@@ -3,5 +3,5 @@
     <ErrorHandling>
         <ErrorQuery command="SYSTem:ERRor?"/>
     </ErrorHandling>
-    <File name="alien_el15.sdl" type="sdl"/>
+    <File name="load_el15.sdl" type="sdl"/>
 </ScpiConfigurations>

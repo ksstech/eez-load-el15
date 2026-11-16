@@ -17,7 +17,7 @@ Port map on this RPi: **5025** EA PS2000B, **5026** DP100, **5027** EL15.
 | bleak | not installed; apt candidate `python3-bleak 0.20.2-1` |
 | `rfkill` tool | installed (`/usr/sbin/rfkill`), but not on a normal user's `PATH`, so run it with `sudo` |
 
-`alien-el15-install.sh` fixes all of this:
+`load-el15-install.sh` fixes all of this:
 - it installs `python3-bleak` (0.20.2, with `python3-dbus-fast`) and makes
   sure `rfkill` is present;
 - it runs `rfkill unblock bluetooth`, and systemd-rfkill keeps the unblocked
@@ -29,26 +29,26 @@ Port map on this RPi: **5025** EA PS2000B, **5026** DP100, **5027** EL15.
 1. On the EL15: **Settings → Others → Bluetooth → ON**.
 2. Copy this repo to the RPi, then (HOST / bash):
    ```bash
-   bash ~/eez-alien-el15/alien-el15-install.sh
+   bash ~/eez-load-el15/load-el15-install.sh
    ```
 3. Find the EL15's address and pin it. A pinned address connects faster and
    can't pick up a second EL15 (HOST / bash):
    ```bash
-   python3 /opt/alien-el15/alien_el15_driver.py --scan
-   bash ~/eez-alien-el15/alien-el15-install.sh AA:BB:CC:DD:EE:FF
+   python3 /opt/load-el15/load_el15_driver.py --scan
+   bash ~/eez-load-el15/load-el15-install.sh AA:BB:CC:DD:EE:FF
    ```
 4. Verify (HOST / bash):
    ```bash
-   python3 /opt/alien-el15/alien-el15-monitor.py
+   python3 /opt/load-el15/load-el15-monitor.py
    ```
 
 ## Service management
 
 (HOST / bash)
 ```bash
-sudo systemctl status alien-el15-bridge
-sudo journalctl -u alien-el15-bridge -f
-journalctl -t alien-el15-monitor -n 20 --no-pager
+sudo systemctl status load-el15-bridge
+sudo journalctl -u load-el15-bridge -f
+journalctl -t load-el15-monitor -n 20 --no-pager
 ```
 
 ## Behaviour when the link drops
