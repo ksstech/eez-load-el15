@@ -10,7 +10,7 @@
 #
 #  1. python3 + python3-bleak + rfkill (apt; bleak talks to BlueZ over D-Bus)
 #  2. Bluetooth controller unblocked (rfkill) and powered on
-#  3. Files to /opt/load-el15/
+#  3. Files to /opt/ate-load-el15/
 #  4. systemd bridge service (enable + restart)
 #  5. systemd health-check timer
 #  6. Smoke test: *IDN? over TCP
@@ -20,7 +20,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 set -e
 
-INSTALL_DIR="/opt/load-el15"
+INSTALL_DIR="/opt/ate-load-el15"
 SERVICE="load-el15-bridge"
 TCP_PORT="5027"
 ADDRESS="${1:-auto}"
@@ -56,17 +56,17 @@ sudo chown -R "$USER:$USER" "$INSTALL_DIR"
 
 echo "[4/6] Bridge service (address: $ADDRESS)..."
 sed -e "s/^User=.*/User=$USER/" -e "s/--address [^ ]*/--address $ADDRESS/" \
-    "$SCRIPT_DIR/load-el15-bridge.service" | sudo tee /etc/systemd/system/$SERVICE.service >/dev/null
+    "$SCRIPT_DIR/ate-load-el15-bridge.service" | sudo tee /etc/systemd/system/$SERVICE.service >/dev/null
 sudo systemctl daemon-reload
 sudo systemctl enable "$SERVICE" >/dev/null
 sudo systemctl restart "$SERVICE"
 
 echo "[5/6] Health-check timer..."
-sed "s/^User=.*/User=$USER/" "$SCRIPT_DIR/load-el15-monitor.service" \
-    | sudo tee /etc/systemd/system/load-el15-monitor.service >/dev/null
-sudo cp "$SCRIPT_DIR/load-el15-monitor.timer" /etc/systemd/system/
+sed "s/^User=.*/User=$USER/" "$SCRIPT_DIR/ate-load-el15-monitor.service" \
+    | sudo tee /etc/systemd/system/ate-load-el15-monitor.service >/dev/null
+sudo cp "$SCRIPT_DIR/ate-load-el15-monitor.timer" /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now load-el15-monitor.timer >/dev/null
+sudo systemctl enable --now ate-load-el15-monitor.timer >/dev/null
 
 echo "[6/6] Smoke test..."
 sleep 3

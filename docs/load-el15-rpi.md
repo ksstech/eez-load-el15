@@ -34,12 +34,12 @@ Port map on this RPi: **5025** EA PS2000B, **5026** DP100, **5027** EL15.
 3. Find the EL15's address and pin it. A pinned address connects faster and
    can't pick up a second EL15 (HOST / bash):
    ```bash
-   python3 /opt/load-el15/load_el15_driver.py --scan
+   python3 /opt/ate-load-el15/load_el15_driver.py --scan
    bash ~/eez-load-el15/load-el15-install.sh AA:BB:CC:DD:EE:FF
    ```
 4. Verify (HOST / bash):
    ```bash
-   python3 /opt/load-el15/load-el15-monitor.py
+   python3 /opt/ate-load-el15/load-el15-monitor.py
    ```
 
 ## Service management

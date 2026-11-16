@@ -1,9 +1,9 @@
-# /etc/systemd/system/load-el15-bridge.service
+# /etc/systemd/system/ate-load-el15-bridge.service
 #
 # ALIENTEK EL15 SCPI bridge (Bluetooth LE) — systemd service unit
 #
 # Installation (load-el15-install.sh does this, and fills in --address):
-#   sudo cp load-el15-bridge.service /etc/systemd/system/
+#   sudo cp ate-load-el15-bridge.service /etc/systemd/system/
 #   sudo systemctl daemon-reload
 #   sudo systemctl enable --now load-el15-bridge
 #
@@ -25,8 +25,8 @@ StartLimitBurst=5
 [Service]
 Type=simple
 User=vh
-WorkingDirectory=/opt/load-el15
-ExecStart=/usr/bin/python3 /opt/load-el15/load_el15_bridge.py --address auto --host 0.0.0.0 --tcp-port 5027
+WorkingDirectory=/opt/ate-load-el15
+ExecStart=/usr/bin/python3 /opt/ate-load-el15/load_el15_bridge.py --address auto --host 0.0.0.0 --tcp-port 5027
 Restart=on-failure
 RestartSec=5s
 StandardOutput=journal
