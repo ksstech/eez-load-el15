@@ -43,6 +43,17 @@ It is **off by default**. On the unit: **Settings → Others → Bluetooth → O
 bridge scans for. You can change the name, up to 9 characters, with
 `SYST:COMM:BLE:NAME`.
 
+## Device address: automatic
+
+The bridge does not need a BLE address. The default is `--address auto`: the
+bridge scans for a Bluetooth device whose name starts with `EL15`
+(`EL15_BLE` on the units tested). Vh-rp5 runs this way.
+
+To replace an EL15, switch Bluetooth on at the new unit (see above). Do not
+change any configuration file. Pin an address only when two EL15 units are
+in range. Use `--address AA:BB:CC:DD:EE:FF`, and find the address with
+`load_el15_driver.py --scan`.
+
 ## Repository structure
 
 | Path | Purpose |
@@ -72,10 +83,12 @@ python "C:\path\to\eez-load-el15\load_el15_driver.py" --scan
 python "C:\path\to\eez-load-el15\load_el15_bridge.py" --host 127.0.0.1
 ```
 
-**Raspberry Pi** (HOST / bash, from a checkout of this repo; the address is optional):
+**Raspberry Pi** (HOST / bash, from a checkout of this repo). The address is
+optional. Without it, the bridge uses `auto` and looks for the name `EL15*`:
 ```bash
-bash load-el15-install.sh AA:BB:CC:DD:EE:FF
+bash load-el15-install.sh
 ```
+To pin one unit, add its address: `bash load-el15-install.sh AA:BB:CC:DD:EE:FF`.
 
 **EEZ Studio**: install `load-el15-X.Y.Z.zip`, then *Add instrument →
 ALIENTEK EL15 → Ethernet → host, port 5027*.
@@ -109,7 +122,8 @@ rather than something faked.
 ## Status: what has been verified
 
 **Verified against a real EL15** on 2026-09-24. The unit was firmware 1.8,
-hardware 2.0, BLE address `73:25:F1:D2:55:7F`, with nothing connected to its
+hardware 2.0, BLE address `73:25:F1:D2:55:7F` (the original unit, since
+replaced), with nothing connected to its
 input. The link ran from Windows 11 ARM64 with bleak 3.0.2.
 
 - **Discovery.** The unit advertises as `EL15_BLE`, with service `FFF0`.
@@ -146,8 +160,9 @@ input. The link ran from Windows 11 ARM64 with bleak 3.0.2.
   A reconnect by known address skips the 10 s scan.
 
 **Deployed on the RPi** (vh-rp5, bleak 0.20.2 on BlueZ 5.66), 2026-09-24:
-- The bridge runs as `load-el15-bridge`, port 5027, pinned to the EL15's
-  address.
+- The bridge runs as `ate-load-el15-bridge`, port 5027. It was first pinned
+  to the EL15's address. It now runs with `--address auto` (checked on
+  2026-12-14), so it finds a replacement unit by its name `EL15*`.
 - Over the LAN from the workstation, `*IDN?`, measurements, mode, load
   on/off and status all work, and all 13 EEZ shortcuts pass (the CSV log is
   written on the RPi). The health monitor passes.
